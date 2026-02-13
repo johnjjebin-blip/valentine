@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Surprise ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* ===== GLOW BACKGROUND ===== */
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle at center,#ff6a88,#ff99ac,#ff4e50);
+    animation:glow 6s ease-in-out infinite alternate;
+    z-index:-2;
+}
+
+@keyframes glow{
+    from{filter:brightness(1);}
+    to{filter:brightness(1.3);}
+}
+
+/* ===== STARS ===== */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* ===== PAGE ===== */
+.page{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+    transition:all 1s ease;
+}
+
+#page1.hide{
+    opacity:0;
+    transform:translateX(-100%);
+}
+
+#page2{
+    opacity:0;
+    transform:translateX(100%);
+}
+
+#page2.show{
+    opacity:1;
+    transform:translateX(0);
+}
+
+/* Buttons */
+button{
+    padding:12px 25px;
+    margin:15px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:#ff1744;
+    color:white;
+}
+
+#noBtn{
+    position:relative;
+    background:white;
+    color:#ff1744;
+}
+
+/* ===== ROTATING HEART ===== */
+.heart-container{
+    position:relative;
+    margin-top:40px;
+    cursor:pointer;
+    perspective:1000px;
+}
+
+.heart{
+    font-size:110px;
+    color:red;
+    animation:rotate 4s linear infinite, pulse 1.5s ease-in-out infinite;
+    filter:drop-shadow(0 0 20px red);
+    transition:0.5s;
+}
+
+@keyframes rotate{
+    from{transform:rotateY(0deg);}
+    to{transform:rotateY(360deg);}
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+}
+
+/* Images */
+.gallery{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:10px;
+    opacity:0;
+    transition:0.8s ease;
+}
+
+.gallery img{
+    width:120px;
+    height:120px;
+    border-radius:15px;
+    object-fit:cover;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+    transform:translateY(50px);
+    transition:0.8s ease;
+}
+
+.heart-container.open .gallery{
+    opacity:1;
+}
+
+.heart-container.open .gallery img{
+    transform:translateY(-40px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="stars" id="stars"></div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<h1>My Dear Snegha 💖</h1>
+    <h1>Ooi My dear Pondati agaporavali 💖</h1>
+	<h1>Mudija no Click panniparu 🔪</h1>
+    <button id="yesBtn" onclick="goNext()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Happy Valentine’s Day di Pattuma ❤️</h1>
+    <p>"தொலைபேசியில் முகம் பார்த்து," 💖</p>
+	<p>"குரல் கேட்டு வாழும் வாழ்க்கை தான்..." 💖</p>
+	<p>"ஆனாலும், உன் ஒரு 'ஹலோ' சொல்லில்" 💖</p>
+	<p>"கரைகிறதே என் மொத்த தனிமையும்!" 💖</p>
+
+    <div class="heart-container" onclick="openHeart()" id="heartBox">
+        <div class="heart">❤️</div>
+
+        <div class="gallery">
+            <img src="photo1.jpg">
+            <img src="photo2.jpg">
+            <img src="photo3.jpg">
+        </div>
+    </div>
+
+    <p>Click the heart to open our memories 💕</p>
+</div>
+
+<script>
+function moveNo(){
+    let btn=document.getElementById("noBtn");
+    let x=Math.random()*300-150;
+    let y=Math.random()*200-100;
+    btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function goNext(){
+    document.getElementById("page1").classList.add("hide");
+    document.getElementById("page2").classList.add("show");
+}
+
+function openHeart(){
+    document.getElementById("heartBox").classList.toggle("open");
+}
+
+/* Generate Stars */
+for(let i=0;i<150;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+"%";
+    star.style.animationDuration=(1+Math.random()*2)+"s";
+    document.getElementById("stars").appendChild(star);
+}
+</script>
+
+</body>
+</html>
